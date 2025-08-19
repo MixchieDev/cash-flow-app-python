@@ -1,0 +1,43 @@
+# DigitalOcean App Platform configuration
+name: cash-flow-app
+services:
+  - name: backend
+    source_dir: /backend
+    github:
+      repo: your-username/cash-flow-app-python
+      branch: main
+    run_command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    environment_slug: python
+    instance_count: 1
+    instance_size_slug: basic-xxs
+    http_port: 8000
+    health_check:
+      http_path: /health
+    envs:
+      - key: SECRET_KEY
+        value: your-production-secret-key
+        type: SECRET
+      - key: DATABASE_URL
+        value: ${db.DATABASE_URL}
+      - key: ALLOWED_ORIGINS
+        value: '["https://${frontend.DOMAIN}"]'
+
+  - name: frontend
+    source_dir: /frontend
+    github:
+      repo: your-username/cash-flow-app-python
+      branch: main
+    run_command: npm run build && npx serve -s build -p 3000
+    environment_slug: node-js
+    instance_count: 1
+    instance_size_slug: basic-xxs
+    http_port: 3000
+    envs:
+      - key: VITE_API_URL
+        value: https://${backend.DOMAIN}
+
+databases:
+  - name: db
+    engine: PG
+    size: basic
+    num_nodes: 1
