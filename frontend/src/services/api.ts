@@ -1,4 +1,4 @@
-import axios, { AxiosRequestConfig, AxiosResponse } from 'axios'
+import axios from 'axios'
 import { useAuthStore } from '@/stores/authStore'
 
 // Create axios instance

@@ -15,7 +15,7 @@ interface AuthState {
 
 export const useAuthStore = create<AuthState>()(
   persist(
-    (set, get) => ({
+    (set) => ({
       user: null,
       token: null,
       isAuthenticated: false,
@@ -36,7 +36,7 @@ export const useAuthStore = create<AuthState>()(
 
       register: async (userData: RegisterRequest) => {
         try {
-          const user = await authService.register(userData)
+          await authService.register(userData)
           // After registration, user needs to login
           set({ user: null, token: null, isAuthenticated: false })
         } catch (error) {

@@ -12,7 +12,7 @@ import Projections from '@/pages/Projections'
 import Settings from '@/pages/Settings'
 
 function App() {
-  const { user, isAuthenticated } = useAuthStore()
+  const { isAuthenticated } = useAuthStore()
 
   if (!isAuthenticated) {
     return (
